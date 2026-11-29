@@ -13,14 +13,24 @@ A `node scripts/prepare-repository.mjs` ellenőrzött fájllistából új forrá
 Hozz létre egy ingyenes projektet, lehetőleg a Renderhez közeli európai régióban. Állíts be új, erős adatbázis-jelszót. A Connect ablakban válaszd a **Session pooler** módot, és másold ki a tényleges hostot és felhasználónevet. Az adatbázis neve jellemzően `postgres`, a port `5432`.
 
 ```text
-SPRING_DATASOURCE_URL=jdbc:postgresql://A_TENYLEGES_POOLER_HOST:5432/postgres?sslmode=require
+SPRING_DATASOURCE_URL=jdbc:postgresql://A_TENYLEGES_POOLER_HOST:5432/postgres?sslmode=require&currentSchema=app
 SPRING_DATASOURCE_USERNAME=postgres.A_PROJEKT_AZONOSITOJA
 SPRING_DATASOURCE_PASSWORD=az-uj-adatbazis-jelszo
 ```
 
 Ez adatbázis-jelszó, nem Supabase anon/publishable/service-role API-kulcs. A jelszó külön változóba kerül, ezért ne írd bele a JDBC URL-be. Az SSL `require` titkosít; teljes tanúsítvány-ellenőrzéshez a Supabase CA-tanúsítványával `verify-full` mód állítható be.
 
-Mivel az alkalmazás saját Spring Security hitelesítést használ és JDBC-n keresztül éri el az adatbázist, a Supabase projekt **Data API-ját kapcsold ki**, ha nincs rá külön szükséged. Így a JPA által létrehozott publikus sémájú táblák nem válnak külön REST API-n elérhetővé. Ne add a Supabase kulcsait a frontendhez.
+Az alkalmazás saját Spring Security hitelesítést használ és JDBC-n keresztül éri el az adatbázist. Az `app` sémát a backend indítása előtt hozd létre; a `currentSchema=app` paraméter ebbe irányítja a Hibernate tábláit. A demó Supabase-projektjében ez már elkészült, és a jogosultságokat ellenőriztük. Másik projekt előkészítéséhez:
+
+```sql
+create schema if not exists app authorization postgres;
+revoke all on schema app from public, anon, authenticated, service_role;
+alter default privileges for role postgres in schema app revoke all on tables from public, anon, authenticated, service_role;
+alter default privileges for role postgres in schema app revoke all on sequences from public, anon, authenticated, service_role;
+alter default privileges for role postgres in schema app revoke all on functions from public, anon, authenticated, service_role;
+```
+
+Az `app` sémát ne add a Data API exposed schemas listájához. A Supabase API-szerepkörei nem használhatják ezt a sémát; a backend adatbázis-felhasználója létrehozhatja és kezelheti a táblákat. A **Data API** ezenfelül kikapcsolható, mert az alkalmazás nem használja. Ne add a Supabase kulcsait a frontendhez. [Supabase API-védelem](https://supabase.com/docs/guides/api/securing-your-api)
 
 Üres adatbázisban a Hibernate `update` beállítása létrehozza a táblákat. A helyi adatok nem kerülnek át automatikusan: előbb csak tesztadatokkal ellenőrizd a rendszert. Meglévő adatok átvitele külön export/import és mentés után történjen. Az AI-eredmény szövege a felhőben PostgreSQL TEXT; egy esetleges régi OID-alapú AI-tábla nem migrálható pusztán a konfiguráció átírásával.
 
@@ -54,21 +64,11 @@ Add meg az adatbázis-, OpenRouter- és Brevo-változókat, valamint:
 
 | Változó | Érték |
 | --- | --- |
-| `JWT_SECRET` | Új, legalább 32 véletlen bájtból Base64-kódolt kulcs |
+| `JWT_SECRET` | A Blueprint automatikusan generálja a Renderen |
 | `FRONTEND_URL` | `https://bekeroland.github.io/Allamvizsga-demo` |
 | `CORS_ALLOWED_ORIGINS` | `https://bekeroland.github.io` |
 
-A `FRONTEND_URL` tartalmazza a repó útvonalát, a CORS-origin nem. Más repónév vagy egyéni domain esetén módosítsd ezeket. JWT-kulcs generálása PowerShellből:
-
-```powershell
-$jwtBytes = New-Object byte[] 32
-$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
-$rng.GetBytes($jwtBytes)
-[Convert]::ToBase64String($jwtBytes)
-$rng.Dispose()
-```
-
-A kimenetet csak a Render `JWT_SECRET` titkos mezőjébe másold. Ne commitold és ne küldd el chatben.
+A `FRONTEND_URL` tartalmazza a repó útvonalát, a CORS-origin nem. A Blueprint ezeket is beállítja; más repónév vagy egyéni domain esetén módosítsd őket. A Render által generált JWT-kulcsot ne commitold és ne küldd el chatben.
 
 A backend a Render által megadott `PORT` értékét használja. A `/health` az alkalmazás elindulását jelzi; nem ellenőrzi az AI, email vagy az adatbázis aktuális elérhetőségét. Az első indítás után ellenőrizd a Render naplóját és a `https://TENYLEGES_BACKEND.onrender.com/health` címet. Free csomagon inaktivitás után hidegindítás történhet; a vizsga előtt nyisd meg a demót.
 
