@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <script src="config.js"></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Termékek – Adatvizualizációs Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+  </head>
+  <body>
+    <!-- Mobile menu toggle button (outside sidebar) -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggleBtn" aria-label="Menü megnyitása">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <!-- Mobile overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    
+    <aside class="sidebar" aria-label="Fő navigáció">
+      <div class="sidebar-header">
+        <a class="brand" href="index.html" aria-label="Vissza a főoldalra">
+          <img class="brand-icon" src="logo.svg" alt="DataPulse Analytics logó">
+        </a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menü megnyitása">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h3 class="nav-section-title">Adatok & Elemzés</h3>
+          <ul>
+            <li><a href="index.html">
+              <img src="svg/align-bottom.svg" alt="" class="nav-icon">
+              Dashboard
+            </a></li>
+            <li><a href="products.html" class="active" aria-current="page">
+              <img src="svg/stack.svg" alt="" class="nav-icon">
+              Termékek
+            </a></li>
+            <li><a href="reports.html">
+              <img src="svg/article.svg" alt="" class="nav-icon">
+              Riportok
+            </a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <h3 class="nav-section-title">Beállítások</h3>
+          <ul>
+            <li><a href="profile.html">
+              <img src="svg/user.svg" alt="" class="nav-icon">
+              Profil
+            </a></li>
+            <li><a href="export.html">
+              <img src="svg/export.svg" alt="" class="nav-icon">
+              Export
+            </a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="main-wrapper">
+      <div class="container">
+
+      <section class="w-100 px-4">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow">Keletkeztetés</p>
+            <h2 class="h3 text-dark mb-2">Termékek kezelése</h2>
+            <p class="page-lead">
+              Add meg manuálisan az új termékeket, majd kezeld a teljes
+              portfóliót az alábbi
+              kártyákon keresztül. A feltöltött adatok csak helykitöltők –
+              szabadon módosíthatók.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="w-100 px-4 mb-4">
+        <article class="form-card">
+          <div class="form-card__header">
+            <div>
+              <h3 class="h3">Új kategória létrehozása</h3>
+              <p>Add meg az új kategória nevét.</p>
+            </div>
+            <span class="chip chip-soft">Kategória kezelés</span>
+          </div>
+          <form class="form-grid">
+            <label class="input-field">
+              <span>Kategória neve</span>
+              <input id="product-category-name" type="text"
+                placeholder="Pl. Desszert, Előétel">
+            </label>
+          </form>
+          <div class="action-row">
+            <button id="category-save-btn" class="btn btn-dark btn-sm">Kategória
+              mentése</button>
+            <button class="btn btn-outline-dark btn-sm"
+              onclick="resetProductCategoryForm()">Mégse</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="w-100 px-4 mb-4">
+        <article class="form-card">
+          <div class="form-card__header">
+            <div>
+              <h3 class="h3">Új termék felvétele</h3>
+              <p>Az összes mező kitöltése kötelező a mentéshez.</p>
+            </div>
+            <span class="chip chip-soft">Manuális bevitel</span>
+          </div>
+          <form class="form-grid">
+            <label class="input-field">
+              <span>Termék neve</span>
+              <input id="product-name" type="text" placeholder="Pl. BBQ Supreme burger">
+            </label>
+            <label class="input-field">
+              <span>Átlagos ár (RON)</span>
+              <input id="product-price" type="number" step="0.01" placeholder="Pl. 42.50">
+            </label>
+            <label class="input-field">
+              <span>Átlagos költség (RON)</span>
+              <input id="product-cost" type="number" step="0.01" placeholder="Pl. 18.00">
+            </label>
+            <label for="category-select" class="input-field">
+              <span>Kategória</span>
+              <select id="category-select">
+                <option value>Kategória kiválasztása</option>
+              </select>
+            </label>
+
+          </form>
+          <div class="action-row">
+            <button id="product-save-btn" class="btn btn-dark btn-sm">Termék
+              mentése</button>
+            <button class="btn btn-outline-dark btn-sm"
+              onclick="resetProductForm()">Űrlap törlése</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="w-100 px-4 pb-4">
+        <div id="categories-container">
+          <!-- A kategóriák és termékek dinamikusan töltődnek be -->
+        </div>
+      </section>
+      <footer class="w-100 px-4 pb-4 text-muted small">
+        <span>© 2025 Best Analytics. Termékadatok manuálisan
+          szerkeszthetők.</span>
+      </footer>
+      </div>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script type="module" src="products.js"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="config.js"></script>
+    <title>Email megerősítés</title>
+</head>
+<body>
+    <div id="message">Email megerősítése folyamatban...</div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+
+        if (token) {
+            fetch(`${window.APP_CONFIG.apiBaseUrl}/api/v1/auth/verify?token=${token}`)
+                .then(response => {
+                    if (response.ok) {
+                        return response.text();
+                    } else {
+                        throw new Error('Érvénytelen vagy lejárt token');
+                    }
+                })
+                .then(message => {
+                    document.getElementById('message').textContent = message;
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 3000);
+                })
+                .catch(error => {
+                    document.getElementById('message').textContent = error.message;
+                });
+        } else {
+            document.getElementById('message').textContent = 'Hiányzó token!';
+        }
+    </script>
+</body>
+</html>

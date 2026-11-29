@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <script src="config.js"></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Profil – Adatvizualizációs Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    >
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+  </head>
+  <body>
+    <!-- Mobile menu toggle button (outside sidebar) -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggleBtn" aria-label="Menü megnyitása">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <!-- Mobile overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    
+    <aside class="sidebar" aria-label="Fő navegáció">
+      <div class="sidebar-header">
+        <a class="brand" href="index.html" aria-label="Vissza a főoldalra">
+          <img class="brand-icon" src="logo.svg" alt="DataPulse Analytics logó">
+        </a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menü megnyitása">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h3 class="nav-section-title">Adatok & Elemzés</h3>
+          <ul>
+            <li><a href="index.html">
+              <img src="svg/align-bottom.svg" alt="" class="nav-icon">
+              Dashboard
+            </a></li>
+            <li><a href="products.html">
+              <img src="svg/stack.svg" alt="" class="nav-icon">
+              Termékek
+            </a></li>
+            <li><a href="reports.html">
+              <img src="svg/article.svg" alt="" class="nav-icon">
+              Riportok
+            </a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <h3 class="nav-section-title">Beállítások</h3>
+          <ul>
+            <li><a href="profile.html" class="active" aria-current="page">
+              <img src="svg/user.svg" alt="" class="nav-icon">
+              Profil
+            </a></li>
+            <li><a href="export.html">
+              <img src="svg/export.svg" alt="" class="nav-icon">
+              Export
+            </a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="main-wrapper">
+      <div class="container">
+
+      <section class="w-100 px-4">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow">Felhasználói beállítások</p>
+            <h2 class="h3 text-dark mb-2">Profil & biztonság</h2>
+            <p class="page-lead">
+              Frissítsd az adataidat, tölts fel új profilképet és kezeld a jelszavadat.
+            </p>
+          </div>
+          <button id="logout" class="btn btn-outline-dark btn-sm logout-btn">Kijelentkezés</button>
+        </div>
+      </section>
+
+      <section class="w-100 px-4 mb-4">
+        <div class="card-grid">
+          <article class="form-card">
+            <div class="form-card__header">
+              <div>
+                <h3>Személyes adatok</h3>
+                <p>Frissítsd a neved, email címed és egyéb elérhetőségeidet.</p>
+              </div>
+              <span id="active-profile" class="chip chip-hard">Aktív profil</span>
+            </div>
+            <form class="form-grid">
+              <label class="input-field">
+                <span>Teljes név</span>
+                <input id="full-name" type="text" value="" readonly>
+              </label>
+              <label class="input-field">
+                <span>E-mail cím</span>
+                <input id="email" type="email" value="" readonly>
+              </label>
+              <label class="input-field">
+                <span>Telefon</span>
+                <input id="tel" type="tel" value="">
+              </label>
+              <label class="input-field input-field--wide">
+                <span>Megjegyzés</span>
+                <textarea id="comment" rows="3"></textarea>
+              </label>
+            </form>
+            <div class="action-row">
+              <button id="save-button" class="btn btn-dark btn-sm">Adatok mentése</button>
+              <button class="btn btn-outline-dark btn-sm">Módosítás elvetése</button>
+            </div>
+          </article>
+
+          <article class="form-card">
+            <div class="form-card__header">
+              <div>
+                <h3>Jelszó és avatar</h3>
+                <p>Állíts be biztonságos jelszót és tölts fel új profilképet.</p>
+              </div>
+              <span class="chip chip-soft">Biztonság</span>
+            </div>
+            <div class="avatar-panel">
+              <div class="profile-avatar">
+                <img id="profile-pic-img" src="profile.png" alt="Profilkép helykitöltő">
+              </div>
+              <div>
+                <p class="mb-1 font-weight-bold">Profilkép feltöltése</p>
+                <input id="profile-picture" type="file" class="file-input">
+              </div>
+            </div>
+            <form class="form-grid">
+              <label class="input-field">
+                <span>Jelenlegi jelszó</span>
+                <div style="position: relative; display: flex; align-items: center; width: 100%;">
+                  <input id="old-passwd" type="password" placeholder="Régi jelszó megadása" value="" style="width: 100%; padding-right: 60px;">
+                  <button type="button" class="password-toggle" data-target="old-passwd" style="position: absolute; right: 8px; background: none; border: none; cursor: pointer; padding: 4px 8px; font-size: 12px; color: #8fb675; font-weight: 600;" title="Jelszó mutatása/elrejtése">Show</button>
+                </div>
+              </label>
+              <label class="input-field">
+                <span>Új jelszó</span>
+                <div style="position: relative; display: flex; align-items: center; width: 100%;">
+                  <input id="new-passwd" type="password" placeholder="Új jelszó megadása" style="width: 100%; padding-right: 60px;">
+                  <button type="button" class="password-toggle" data-target="new-passwd" style="position: absolute; right: 8px; background: none; border: none; cursor: pointer; padding: 4px 8px; font-size: 12px; color: #8fb675; font-weight: 600;" title="Jelszó mutatása/elrejtése">Show</button>
+                </div>
+              </label>
+              <label class="input-field">
+                <span>Új jelszó ismét</span>
+                <div style="position: relative; display: flex; align-items: center; width: 100%;">
+                  <input id="confirm-passwd" type="password" placeholder="Új jelszó megerősítése" style="width: 100%; padding-right: 60px;">
+                  <button type="button" class="password-toggle" data-target="confirm-passwd" style="position: absolute; right: 8px; background: none; border: none; cursor: pointer; padding: 4px 8px; font-size: 12px; color: #8fb675; font-weight: 600;" title="Jelszó mutatása/elrejtése">Show</button>
+                </div>
+              </label>
+            </form>
+            <div class="action-row">
+              <button id="change-passwd" class="btn btn-dark btn-sm">Jelszó frissítése</button>
+              <button id="delete" class="btn btn-outline-dark btn-sm text-danger">Profil törlése</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="w-100 px-4 pb-4 text-muted small">
+        <span>© 2025 Best Analytics. Profil módosításai azonnal érvénybe lépnek.</span>
+      </footer>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="profile.js"></script>
+  </body>
+</html>

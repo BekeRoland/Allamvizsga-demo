@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-local.yml
+.idea/
+*.iml
+**/target/
+**/node_modules/
+**/build/
+**/dist/
+*.log
+.deploy/
+

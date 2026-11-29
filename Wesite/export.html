@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <script src="config.js"></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Export – Adatvizualizációs Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    >
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+  </head>
+  <body>
+    <!-- Mobile menu toggle button (outside sidebar) -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggleBtn" aria-label="Menü megnyitása">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <!-- Mobile overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    
+    <aside class="sidebar" aria-label="Fő navigáció">
+      <div class="sidebar-header">
+        <a class="brand" href="index.html" aria-label="Vissza a főoldalra">
+          <img class="brand-icon" src="logo.svg" alt="DataPulse Analytics logó">
+        </a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menü megnyitása">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h3 class="nav-section-title">Adatok & Elemzés</h3>
+          <ul>
+            <li><a href="index.html">
+              <img src="svg/align-bottom.svg" alt="" class="nav-icon">
+              Dashboard
+            </a></li>
+            <li><a href="products.html">
+              <img src="svg/stack.svg" alt="" class="nav-icon">
+              Termékek
+            </a></li>
+            <li><a href="reports.html">
+              <img src="svg/article.svg" alt="" class="nav-icon">
+              Riportok
+            </a></li>
+          </ul>
+        </div>
+        <div class="nav-section">
+          <h3 class="nav-section-title">Beállítások</h3>
+          <ul>
+            <li><a href="profile.html">
+              <img src="svg/user.svg" alt="" class="nav-icon">
+              Profil
+            </a></li>
+            <li><a href="export.html" class="active" aria-current="page">
+              <img src="svg/export.svg" alt="" class="nav-icon">
+              Export
+            </a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="main-wrapper">
+      <div class="container">
+
+      <section class="w-100 px-4">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow">Adatmozgatás</p>
+            <h2 class="h3 text-dark mb-2">Export központ</h2>
+            <p class="page-lead">
+              Válaszd ki a formátumot és az idősávot, majd döntsd el, mely dataseteket szeretnéd
+              letölteni. A mezők előre kitöltött példák, hogy lásd a kompozíciót.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="w-100 px-4 pb-4">
+        <article class="export-card">
+          <h3 class="mb-3">Bevételek és kiadások exportálása</h3>
+          <form class="form-grid">
+            <label class="input-field">
+              <span>Év</span>
+              <select id="year-select" class="form-control">
+                <!-- Az évek dinamikusan töltődnek be -->
+              </select>
+            </label>
+            <fieldset class="input-field input-field--wide">
+              <legend>Datasetek</legend>
+              <div class="option-list option-list--column">
+                <label>
+                  <input type="checkbox" id="dataset-incomes" checked>
+                  <span>Bevételek</span>
+                </label>
+                <label>
+                  <input type="checkbox" id="dataset-expenses">
+                  <span>Kiadások</span>
+                </label>
+              </div>
+            </fieldset>
+          </form>
+          <div class="action-row justify-content-end">
+            <button class="btn btn-dark btn-sm" id="export-btn">Exportálás</button>
+          </div>
+        </article>
+
+        <article class="export-card mt-3">
+          <h3 class="mb-2">Termékek exportálása</h3>
+          <p class="text-muted small mb-3">Az összes termék adatainak letöltése CSV formátumban. Ez tartalmazza a termék nevét, árát és az összes kapcsolódó információt.</p>
+          <div class="action-row justify-content-end">
+            <button class="btn btn-dark btn-sm" id="export-products-btn">Termékek exportálása</button>
+          </div>
+        </article>
+      </section>
+
+      <footer class="w-100 px-4 pb-4 text-muted small">
+        <span>© 2025 Best Analytics. Export naplózása automatikus.</span>
+      </footer>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script type="module" src="export.js"></script>
+  </body>
+</html>
+
