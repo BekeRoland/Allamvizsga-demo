@@ -1,6 +1,6 @@
 # Telepítés GitHub Pages, Render és Supabase szolgáltatásokra
 
-A tervezett új repó `BekeRoland/Allamvizsga`. A várható frontendcím `https://bekeroland.github.io/Allamvizsga`; ez csak a Pages sikeres telepítése után válik elérhetővé. Más repónév esetén a beállításokban a tényleges címet használd.
+A tervezett új repó `BekeRoland/Allamvizsga-demo`. A várható frontendcím `https://bekeroland.github.io/Allamvizsga-demo`; ez csak a Pages sikeres telepítése után válik elérhetővé. Más repónév esetén a beállításokban a tényleges címet használd.
 
 ## 1. Korábbi titkok cseréje és tiszta repó
 
@@ -55,7 +55,7 @@ Add meg az adatbázis-, OpenRouter- és Brevo-változókat, valamint:
 | Változó | Érték |
 | --- | --- |
 | `JWT_SECRET` | Új, legalább 32 véletlen bájtból Base64-kódolt kulcs |
-| `FRONTEND_URL` | `https://bekeroland.github.io/Allamvizsga` |
+| `FRONTEND_URL` | `https://bekeroland.github.io/Allamvizsga-demo` |
 | `CORS_ALLOWED_ORIGINS` | `https://bekeroland.github.io` |
 
 A `FRONTEND_URL` tartalmazza a repó útvonalát, a CORS-origin nem. Más repónév vagy egyéni domain esetén módosítsd ezeket. JWT-kulcs generálása PowerShellből:
